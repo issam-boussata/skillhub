@@ -1,20 +1,10 @@
 <?php
 
     require_once __DIR__ . '/../config/db.php' ;
-    
+    require_once __DIR__ . '/../functions/function_getFormations.php' ; 
 
 
-    $stmt = $pdo->query(
-        'SELECT formations.* , formateurs.* , categories.* 
-        FROM formations 
-        INNER JOIN formateurs 
-        ON formations.formateur_id = formateurs.id 
-        INNER JOIN categories 
-        ON formations.categorie_id = categories.id ; '
-    ) ;
-
-    $formations = $stmt->fetchAll() ;
-
+    $formations = getFormations($pdo) ;
 
 ?>
 
@@ -88,7 +78,7 @@ foreach($formations as $formation): ?>
     </div>
     <h3 class="font-bold leading-snug"><?=  htmlspecialchars($formation['titre'])  ?>  </h3>
     <ul class="space-y-0.5 text-sm text-muted">
-            <li>Formateur : <?= htmlspecialchars($formation['nom']) ?> </li>
+            <li>Formateur : <?= htmlspecialchars($formation['formateur_nom'] . " " . $formation['formateur_prenom']) ?> </li>
             <li>niveau : <?= htmlspecialchars($formation['niveau']) ?> </li>
             <li>Intermédiaire, <?= htmlspecialchars($formation['duree']) ?> h</li>
             <li>Début le <?= htmlspecialchars($formation['date_debut']) ?>, <?= htmlspecialchars($formation['place']) ?> places</li>
@@ -96,12 +86,13 @@ foreach($formations as $formation): ?>
         <p> <?= htmlspecialchars($formation['titre']) ?> </p>
         <div class="mt-auto flex items-center gap-2">
             <p class="mr-auto text-lg font-extrabold"><?= htmlspecialchars($formation['prix'])  ?> DH</p>
-            <a href="#" aria-label="Voir Développement Web Full Stack"
-            class="grid h-10 w-10 place-items-center rounded-lg border border-line hover:bg-canvas "><svg
-            aria-hidden="true" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2">
-            <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6" />
-        </svg></a>
+            <a href="index.php?page=show&id=<?= (int) $formation['formation_id'] ?>" aria-label="Voir Développement Web Full Stack"
+                class="grid h-10 w-10 place-items-center rounded-lg border border-line hover:bg-canvas "><svg
+                aria-hidden="true" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6" />
+                </svg>
+            </a>
         <a href="#" aria-label="Modifier Développement Web Full Stack"
         class="grid h-10 w-10 place-items-center rounded-lg border border-line hover:bg-canvas "><svg
         aria-hidden="true" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
